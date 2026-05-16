@@ -1,0 +1,38 @@
+{
+  "namespace": "com.example.accounts.avro",
+  "type": "record",
+  "name": "AccountRaw",
+  "doc": "Full Account record emitted by the upstream CRM. Mirrors the source-of-truth model.",
+  "fields": [
+    { "name": "accountId",          "type": "string",                                 "doc": "Globally unique account identifier (UUID)." },
+    { "name": "legalName",          "type": "string",                                 "doc": "Registered legal name." },
+    { "name": "displayName",        "type": ["null", "string"], "default": null,      "doc": "Optional shorter display name." },
+    { "name": "accountType",        "type": { "type": "enum", "name": "AccountType",
+                                             "symbols": ["INDIVIDUAL","BUSINESS","NONPROFIT","GOVERNMENT"] },
+                                                                                       "doc": "Account category." },
+    { "name": "status",             "type": { "type": "enum", "name": "AccountStatus",
+                                             "symbols": ["ACTIVE","SUSPENDED","CLOSED","PROSPECT"] } },
+    { "name": "taxId",              "type": ["null", "string"], "default": null,      "doc": "PII. Stripped before downstream." },
+    { "name": "annualRevenue",      "type": ["null", { "type": "bytes",
+                                             "logicalType": "decimal", "precision": 18, "scale": 2 }],
+                                    "default": null },
+    { "name": "industry",           "type": ["null", "string"], "default": null },
+    { "name": "ownerEmployeeId",    "type": ["null", "string"], "default": null,      "doc": "Internal owner reference; not exposed downstream." },
+    { "name": "primaryAddress",     "type": ["null", {
+        "type": "record", "name": "Address",
+        "fields": [
+          { "name": "line1",       "type": "string" },
+          { "name": "line2",       "type": ["null","string"], "default": null },
+          { "name": "city",        "type": "string" },
+          { "name": "state",       "type": ["null","string"], "default": null },
+          { "name": "postalCode",  "type": "string" },
+          { "name": "countryCode", "type": "string", "doc": "ISO 3166-1 alpha-2." }
+        ]
+      }], "default": null },
+    { "name": "phone",              "type": ["null", "string"], "default": null,      "doc": "PII. Stripped before downstream." },
+    { "name": "website",            "type": ["null", "string"], "default": null },
+    { "name": "createdAt",          "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "updatedAt",          "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "sourceSystem",       "type": "string",                                 "doc": "e.g. SFDC, MDM." }
+  ]
+}

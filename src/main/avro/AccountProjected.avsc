@@ -1,0 +1,16 @@
+{
+  "namespace": "com.example.accounts.avro",
+  "type": "record",
+  "name": "AccountProjected",
+  "doc": "Subset of AccountRaw published to downstream consumers. PII fields are intentionally omitted.",
+  "fields": [
+    { "name": "accountId",     "type": "string",                                "doc": "Same id as the source." },
+    { "name": "displayName",   "type": "string",                                "doc": "Falls back to legalName when displayName is null." },
+    { "name": "accountType",   "type": "string",                                "doc": "Enum symbol as string for downstream simplicity." },
+    { "name": "status",        "type": "string" },
+    { "name": "industry",      "type": ["null", "string"], "default": null },
+    { "name": "countryCode",   "type": ["null", "string"], "default": null,    "doc": "From primaryAddress.countryCode if present." },
+    { "name": "updatedAt",     "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "sourceSystem",  "type": "string" }
+  ]
+}
